@@ -23,7 +23,21 @@ location:{
 },
 
 
-   
+   category: {
+    type: String,
+    enum: [
+        "Trending",
+        "Rooms",
+        "Iconic Cities",
+        "Mountains",
+        "Amazing Pools",
+        "Camping",
+        "Farms",
+        "Arctic",
+        "Domes"
+    ],
+    default: "Trending"
+},
 
   // other fields like owner, reviews, etc.
 
@@ -36,7 +50,7 @@ geometry: {
     type: String,
     enum: ['Point'],       // Only allow 'Point'
     required: true,
-    default: 'Point'
+    
   },
   coordinates: {
     type: [Number],        // Array of Numbers: [longitude, latitude]

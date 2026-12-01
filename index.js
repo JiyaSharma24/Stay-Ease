@@ -1,6 +1,10 @@
  if(process.env.NODE_ENV !== "production"){
    require('dotenv').config();
  }
+ console.log("Loaded env file:", require("path").resolve(".env"));
+console.log("CLOUD_NAME:", !!process.env.CLOUD_NAME);
+console.log("CLOUD_KEY:", !!process.env.CLOUD_KEY);
+console.log("CLOUD_SECRET:", !!process.env.CLOUD_SECRET);
 
 const express = require( 'express');
 const app= express();
@@ -59,11 +63,10 @@ const sessionOption ={
     secret:process.env.SECRET,
     resave:false,
     saveUninitialized: true,
-    cookie:{
-        expires:Date.now()+7*24*60*1000,
-        maxAge:7*24*60*1000,
-        httpOnly:true,
-    }
+   cookie: {
+    httpOnly: true,
+    sameSite: "lax"
+}
 }
 
 app.use(session(sessionOption));
@@ -80,7 +83,23 @@ passport.deserializeUser(User.deserializeUser());
   res.locals.currUser = req.user; // or whatever you're using to store the logged-in user
   next();
 });
+// Show Jai Siya Ram only once per browser session
+app.use((req, res, next) => {
 
+    res.locals.showWelcomeGreeting = false;
+
+    // Don't mark the greeting as shown on the homepage redirect
+    if (
+        req.method === "GET" &&
+        req.path !== "/" &&
+        !req.session.welcomeGreetingShown
+    ) {
+        res.locals.showWelcomeGreeting = true;
+        req.session.welcomeGreetingShown = true;
+    }
+
+    next();
+});
 app.use((req,res,next)=>{
     res.locals.success = req.flash("success");
      res.locals.error = req.flash("error");
@@ -99,7 +118,7 @@ app.use("/", userRouter);
 
   
  
-const port = process.env.PORT ||1110;
+const port = process.env.PORT ||3000;
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });

@@ -51,3 +51,16 @@ const review = await review.findById(reviewId);
 
 next();
 };
+module.exports.isAdmin = (req, res, next) => {
+    if (!req.isAuthenticated()) {
+        req.flash("error", "Please login first!");
+        return res.redirect("/login");
+    }
+
+    if (req.user.role !== "admin") {
+        req.flash("error", "You don't have permission to do that!");
+        return res.redirect("/listings");
+    }
+
+    next();
+};

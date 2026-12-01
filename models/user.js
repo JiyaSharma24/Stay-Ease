@@ -8,7 +8,12 @@ const UserSchema = new Schema({
     type: String,
     required: true,
     unique: true
-  }
+  },
+  role: {
+    type: String,
+    enum: ["user", "admin"],
+    default: "user"
+}
 });
 
 // This adds username, hash, salt + authenticate(), serializeUser(), deserializeUser()
