@@ -2,7 +2,7 @@
 <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top stay-navbar">
     <div class="container-fluid px-lg-4">
 
-        <!-- Website logo and name -->
+        <!-- Website logo -->
         <a class="navbar-brand stay-brand" href="/listings">
             <i class="fa-solid fa-compass"></i>
             <span>Stay-Ease</span>
@@ -30,45 +30,33 @@
             </div>
 
             <!-- Search bar -->
-        
-<form
-    class="d-flex navbar-search"
-    action="/listings"
-    method="GET"
-    role="search"
->
-    <input
-        class="form-control search-inp"
-        type="search"
-        name="search"
-        placeholder="Search destinations"
-        aria-label="Search destinations"
-        value="<%= typeof search !== 'undefined' ? search : '' %>"
-    />
+            <form
+                class="d-flex navbar-search"
+                action="/listings"
+                method="GET"
+                role="search">
 
-    <button class="btn btn-search" type="submit">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        Search
-    </button>
-</form>
+                <input
+                    class="form-control search-inp"
+                    type="search"
+                    name="search"
+                    placeholder="Search destinations"
+                    aria-label="Search destinations"
+                    value="<%= typeof search !== 'undefined' ? search : '' %>"
+                />
 
-               
+                <button class="btn btn-search" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+            </form>
 
             <!-- Right navigation -->
             <div class="navbar-nav ms-lg-auto navbar-right">
 
-<<<<<<< HEAD
- <div class="navbar-nav ms-auto">
-     <a class="nav-link" href="/listings/new">Stay Easy</a>
-   <% if (!currUser) { %>   
-  <a class="nav-link" href="/signup"><b>SignUp</b></a>
-  <a class="nav-link" href="/login"><b>Login</b></a>
-<% } %>  
-=======
                 <a class="nav-link" href="/listings/new">
                     Airbnb your home
                 </a>
->>>>>>> dc71b58 (Prepare Stay-Ease for deployment)
 
                 <% if (!currUser) { %>
                     <a class="nav-link" href="/signup">
@@ -78,9 +66,7 @@
                     <a class="nav-link" href="/login">
                         <b>Login</b>
                     </a>
-                <% } %>
-
-                <% if (currUser) { %>
+                <% } else { %>
                     <a class="nav-link" href="/logout">
                         <b>Logout</b>
                     </a>
@@ -89,8 +75,4 @@
             </div>
         </div>
     </div>
-<<<<<<< HEAD
-  </div>
-=======
->>>>>>> dc71b58 (Prepare Stay-Ease for deployment)
 </nav>
